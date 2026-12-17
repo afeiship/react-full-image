@@ -1,15 +1,16 @@
+# Dependencies
 node_modules
-bower_components
-coverage
-npm-debug.log
-yarn.lock
-Gemfile.lock
-yarn-error.log
-package-lock.json
-.DS_Store
-dist
 
-# editor
+# Build output
+dist/
+doc_build/
+
+# Local
+.DS_Store
+*.local
+*.log*
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
 .idea
-.vscode
-.history

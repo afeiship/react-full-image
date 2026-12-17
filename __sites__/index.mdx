@@ -1,0 +1,77 @@
+---
+title: 介绍
+---
+
+# react-full-image
+
+铺满视口的背景图片组件。渲染一个原生 `img`，加载完成后把 `data-loaded` 置为 `true`；配合 `animation="blur"` 可以实现由模糊到清晰的入场效果。
+
+下面示例为了让图片留在文档区块内，用内联 `style` 把默认的 `position: fixed` 覆盖成 `absolute`——真实用法通常不需要这一步。
+
+```jsx preview
+import { ReactFullImage } from '@jswork/react-full-image';
+
+const base = import.meta.env.BASE_URL || '/';
+const fill = {
+  position: 'absolute',
+  inset: 0,
+  minWidth: 0,
+  width: '100%',
+  height: '100%',
+  marginLeft: 0,
+  objectFit: 'cover',
+};
+
+export default () => (
+  <div className="relative h-64 w-full overflow-hidden rounded-xl bg-slate-100">
+    <ReactFullImage
+      animation="blur"
+      src={`${base}images/bg.jpg`}
+      alt="背景图"
+      style={fill}
+    />
+    <div className="absolute inset-0 flex items-center justify-center bg-black/20 text-lg font-semibold text-white">
+      铺满容器的背景图
+    </div>
+  </div>
+);
+```
+
+## 特点
+
+- 只渲染一个原生 `img`，不做额外包裹，语义与可访问性交给使用方
+- 默认 `fixed` 定位 + 等比缩放，宽屏与窄屏都能铺满，窄屏自动居中裁切
+- `animation="blur"` 提供加载完成的淡入效果，仅依赖 CSS filter
+- 图片地址、alt、style 等原生属性原样透传
+- 样式是独立产物 `dist/style.css`，JS 不注入样式副作用
+
+## 安装
+
+```bash
+pnpm add @jswork/react-full-image
+```
+
+## 使用
+
+```jsx
+import { ReactFullImage } from '@jswork/react-full-image';
+import '@jswork/react-full-image/style.css';
+
+export default () => <ReactFullImage animation="blur" src="/bg.jpg" alt="背景图" />;
+```
+
+旧版默认导出仍然保留，两种写法等价：
+
+```jsx
+import ReactFullImage from '@jswork/react-full-image';
+```
+
+## 命令
+
+```bash
+pnpm dev         # Rspress 文档站，改 src 即时热更新（端口 4321）
+pnpm test        # Rstest + Testing Library
+pnpm typecheck   # tsc --noEmit
+pnpm build       # 构建库到 dist/
+pnpm docs:build  # 构建静态文档站到 doc_build/
+```

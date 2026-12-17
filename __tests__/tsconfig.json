@@ -1,0 +1,11 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "..",
+    "types": ["@rslib/core/types", "node", "@testing-library/jest-dom"],
+    "paths": {
+      "@jswork/react-full-image": ["../src"]
+    }
+  },
+  "include": ["./"]
+}

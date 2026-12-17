@@ -1,0 +1,34 @@
+.react-full-image {
+  /* 媒体的最小宽度，可用 CSS 变量覆盖：--rfi-min-width: 1920px */
+  --rfi-min-width: 1280px;
+
+  /* Set rules to fill background */
+  min-height: 100%;
+  min-width: var(--rfi-min-width);
+
+  /* Set up proportionate scaling */
+  width: 100%;
+  height: auto;
+
+  /* Set up positioning */
+  position: fixed;
+  top: 0;
+  left: 0;
+  transition: filter 0.5s ease-in;
+  -webkit-user-drag: none;
+}
+
+@media screen and (max-width: 1280px) {
+  .react-full-image {
+    left: 50%;
+    margin-left: calc(var(--rfi-min-width) / -2);
+  }
+}
+
+.react-full-image[data-animation='blur'] {
+  filter: blur(20px) drop-shadow(0 40px 0);
+}
+
+.react-full-image[data-animation='blur'][data-loaded='true'] {
+  filter: blur(0) drop-shadow(0 0 0);
+}

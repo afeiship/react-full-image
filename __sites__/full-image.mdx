@@ -1,0 +1,114 @@
+# ReactFullImage
+
+铺满视口的背景图片组件。默认样式用 `position: fixed` 让图片覆盖整个视口，并在视口窄于最小宽度时居中裁切。
+
+文档示例使用 Tailwind CSS 编写布局，并用内联 `style` 把图片限制在预览容器内；接入真实页面时通常只写 `src` 即可。
+
+## 基础用法
+
+`src` 与 `alt` 等属性直接透传给底层的 `img`。组件会在根节点写入 `data-component="react-full-image"`，加载完成前 `data-loaded="false"`。
+
+```jsx preview
+import { ReactFullImage } from '@jswork/react-full-image';
+
+const base = import.meta.env.BASE_URL || '/';
+const fill = {
+  position: 'absolute',
+  inset: 0,
+  minWidth: 0,
+  width: '100%',
+  height: '100%',
+  marginLeft: 0,
+  objectFit: 'cover',
+};
+
+export default () => (
+  <div className="relative h-56 w-full overflow-hidden rounded-xl bg-slate-100">
+    <ReactFullImage src={`${base}images/yuanhua1.jpg`} alt="校园背景" style={fill} />
+    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/50 to-transparent px-4 py-3 text-sm text-white">
+      基础用法：图片铺满容器
+    </div>
+  </div>
+);
+```
+
+## Blur 入场动画
+
+传 `animation="blur"` 后，图片在加载完成前带 20px 模糊和投影，加载完成后过渡到清晰。切换图片时用 `key` 强制重新挂载，即可再次看到动画。
+
+```jsx preview
+import { useState } from 'react';
+import { ReactFullImage } from '@jswork/react-full-image';
+
+const base = import.meta.env.BASE_URL || '/';
+const images = ['bg.jpg', 'bg-2.jpg', 'welcome_bg.2233ee0f.png'];
+const fill = {
+  position: 'absolute',
+  inset: 0,
+  minWidth: 0,
+  width: '100%',
+  height: '100%',
+  marginLeft: 0,
+  objectFit: 'cover',
+};
+
+export default () => {
+  const [index, setIndex] = useState(0);
+  return (
+    <div>
+      <div className="mb-3 flex gap-2">
+        {images.map((name, i) => (
+          <button
+            key={name}
+            type="button"
+            onClick={() => setIndex(i)}
+            className={
+              i === index
+                ? 'rounded bg-blue-600 px-3 py-1 text-xs text-white'
+                : 'rounded bg-slate-200 px-3 py-1 text-xs text-slate-700'
+            }
+          >
+            {name.split('.')[0]}
+          </button>
+        ))}
+      </div>
+      <div className="relative h-56 w-full overflow-hidden rounded-xl bg-slate-100">
+        <ReactFullImage
+          key={index}
+          animation="blur"
+          src={`${base}images/${images[index]}`}
+          alt="切换的背景图"
+          style={fill}
+        />
+      </div>
+    </div>
+  );
+};
+```
+
+## 自定义最小宽度
+
+默认最小宽度是 `1280px`。组件把它暴露成 CSS 变量 `--rfi-min-width`，可以在外层容器上覆盖：
+
+```css
+.my-hero .react-full-image {
+  --rfi-min-width: 1920px;
+}
+```
+
+窄屏居中逻辑也读取同一个变量，因此覆盖变量后裁切位置会同步更新。
+
+## 与页面内容的层级
+
+组件默认是 `position: fixed`，会脱离文档流。把它放在页面最前面，再给正文设置 `position: relative` 即可：
+
+```jsx
+<>
+  <ReactFullImage src="/bg.jpg" />
+  <main className="relative">{children}</main>
+</>
+```
+
+## API
+
+<API moduleName="ReactFullImage" />
